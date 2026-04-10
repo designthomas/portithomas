@@ -1,0 +1,469 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#F5F0E8;color:#1a1a14;}
+.shell{padding:0 0 60px;}
+.topbar{background:#1a1a14;display:flex;justify-content:space-between;align-items:center;padding:12px 32px;font-size:11px;letter-spacing:0.08em;color:#a0996e;}
+.logo-box{background:#4a7c3f;padding:6px 18px;border-radius:4px;font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:#F5F0E8;}
+.logo-dot{display:inline-block;width:7px;height:7px;background:#c8a84b;border-radius:50%;margin:0 1px;vertical-align:middle;}
+.nav{display:flex;gap:6px;padding:16px 32px;flex-wrap:wrap;border-bottom:1px solid #d4c9a8;background:#F5F0E8;}
+.nav-btn{font-size:11px;padding:5px 12px;border-radius:20px;border:0.5px solid #d4c9a8;background:transparent;color:#7a7253;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;}
+.nav-btn:hover{border-color:#4a7c3f;color:#4a7c3f;}
+.nav-btn.active{background:#4a7c3f;color:#F5F0E8;border-color:#4a7c3f;}
+.briefing{display:none;}
+.briefing.active{display:block;}
+.three-cols{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #d4c9a8;}
+.tcol{padding:18px 32px;border-right:1px solid #d4c9a8;}
+.tcol:last-child{border-right:none;}
+.tcol-label{font-size:10px;letter-spacing:0.12em;color:#7a7253;text-transform:uppercase;margin-bottom:5px;}
+.tcol-val{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#1a1a14;}
+.sec-title{display:inline-flex;align-items:center;background:#1a1a14;color:#F5F0E8;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;padding:7px 18px;letter-spacing:0.04em;margin-bottom:18px;}
+.donos-wrap{padding:28px 32px;border-bottom:1px solid #d4c9a8;}
+.donos-inner{background:#1a1a14;border-radius:8px;padding:24px;display:flex;gap:20px;align-items:flex-start;}
+.av{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;border:3px solid #1a1a14;flex-shrink:0;}
+.av1{background:#4a7c3f;color:#c8e8b0;}
+.av2{background:#c8a84b;color:#1a1a14;margin-left:-14px;}
+.donos-text{color:#d4c9a8;font-size:13px;line-height:1.75;}
+.donos-text strong{color:#c8a84b;font-weight:500;}
+.projeto-wrap{padding:28px 32px;border-bottom:1px solid #d4c9a8;}
+.projeto-bg{background:#4a7c3f;border-radius:8px;padding:24px;}
+.momento-badge{display:inline-block;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:rgba(255,255,255,0.15);color:#c8e8b0;padding:3px 10px;border-radius:20px;margin-bottom:10px;}
+.projeto-text{color:#e8f5e0;font-size:13px;line-height:1.8;margin-bottom:12px;}
+.pre-list{list-style:none;margin-top:14px;}
+.pre-list li{color:#e8f5e0;font-size:13px;line-height:1.7;padding:3px 0;display:flex;gap:10px;}
+.pre-list li::before{content:"—";color:#c8a84b;flex-shrink:0;}
+.attrs-wrap{padding:28px 32px;border-bottom:1px solid #d4c9a8;}
+.poles-row{display:flex;justify-content:space-between;margin-bottom:16px;}
+.pole{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7a7253;}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #d4c9a8;}
+.bg-col{padding:20px 32px;border-right:1px solid #d4c9a8;}
+.bg-col:last-child{border-right:none;}
+.bg-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#7a7253;margin-bottom:10px;font-weight:500;}
+.bg-item{font-size:13px;line-height:1.9;color:#1a1a14;}
+.pal-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #d4c9a8;}
+.pal-col{padding:20px 32px;border-right:1px solid #d4c9a8;}
+.pal-col:last-child{border-right:none;}
+.obs-text{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:#1a1a14;line-height:1.6;}
+.cores-list{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.core-chip{display:flex;align-items:center;gap:6px;font-size:11px;color:#1a1a14;}
+.core-swatch{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,0.1);flex-shrink:0;}
+.cta-wrap{background:#4a7c3f;padding:24px 32px;display:flex;justify-content:center;}
+.cta-box{background:#c8a84b;border-radius:8px;padding:14px 36px;font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:#1a1a14;text-align:center;}
+.footer{background:#1a1a14;display:flex;justify-content:space-between;align-items:center;padding:12px 32px;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:#F5F0E8;}
+.footer-handle{font-size:12px;color:#7a7253;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.briefing.active>*{animation:fadeUp 0.3s ease both;}
+</style>
+
+<div class="shell">
+  <div class="topbar">
+    <span>Do zero ao portithomas</span>
+    <div class="logo-box">PORTI<span class="logo-dot"></span>THOMAS</div>
+    <span>Crie. Compartilhe. Cresça.</span>
+  </div>
+  <div class="nav" id="nav"></div>
+  <div id="briefings-container"></div>
+  <div class="footer">
+    <div class="footer-logo">PORTI<span style="display:inline-block;width:6px;height:6px;background:#c8a84b;border-radius:50%;margin:0 1px;vertical-align:middle;"></span>THOMAS</div>
+    <div class="footer-handle">@iportithomas.co</div>
+  </div>
+</div>
+
+<script>
+const data = [
+  {
+    num:"01", empresa:"Raizoma", segmento:"Alimentação Saudável",
+    potencial:"Copy, Embalagens e UI/UX",
+    av:["B","H"],
+    historia:"A <strong>Raizoma</strong> nasceu da união de duas visões complementares: <strong>Bia</strong>, nutricionista apaixonada por transformar a ciência da alimentação em algo palatável para o dia a dia, e <strong>Henrique</strong>, chef com passagem por restaurantes de São Paulo e Lisboa, obcecado pela arte de fazer comida funcional ser também comida prazerosa. Em 2022, perceberam que seus clientes enfrentavam o mesmo dilema: sabiam que precisavam comer melhor, mas a alimentação saudável disponível era sem graça, cara ou complicada. Foi aí que surgiu a <strong>Raizoma</strong> — onde raízes, grãos e plantas da terra se transformam em refeições vibrantes, fáceis e acessíveis.",
+    momento:"A Raizoma cresceu rápido e de forma orgânica. O que começou como marmitas pelo WhatsApp virou um negócio com mais de 800 clientes ativos e presença em duas feirinhas semanais. A identidade visual atual — um logo feito no Canva e fotos amadoras — já não reflete a qualidade real do produto. A marca precisa crescer junto com o negócio.",
+    pretensoes:["Construir uma identidade visual que comunique frescor, ciência e sabor simultaneamente","Criar um logo versátil que funcione em embalagem, digital e físico","Definir paleta de cores, tipografia e elementos visuais da marca","Entregar o brand guidelines completo para uso autônomo"],
+    attrs:[{n:"SÉRIO",p:78},{n:"DIVERTIDO",p:62},{n:"TRADICIONAL",p:30},{n:"MODERNO",p:82},{n:"EXCLUSIVO",p:55},{n:"POPULAR",p:74},{n:"MADURO",p:66}],
+    cores:[{c:"#4a7c3f",n:"Verde-musgo"},{c:"#c8a84b",n:"Amarelo-mel"},{c:"#8b5e3c",n:"Terroso"},{c:"#F5F0E8",n:"Branco-palha"}],
+    paleta:"Verde-musgo, amarelo-mel, terroso e branco-palha.",
+    obs:'"Que o seu prato seja tão bonito quanto nutritivo."',
+    prazo:"8 semanas"
+  },
+  {
+    num:"02", empresa:"Voga Studio", segmento:"Moda & Fashion",
+    potencial:"Lookbook, E-commerce e Social",
+    av:["L",""],
+    historia:"A <strong>Voga Studio</strong> é o ateliê de <strong>Laís</strong>, estilista independente que construiu reputação no boca a boca. Com peças autorais que misturam o artesanal com o contemporâneo, Laís percebeu que seus clientes pagam pelo produto mas não enxergam o valor da marca — porque a marca ainda não existe de verdade. É hora de dar um rosto à altura do talento.",
+    momento:"O ateliê cresceu organicamente por 4 anos. Hoje tem lista de espera, mas a identidade visual ainda é amadora. Laís quer entrar em concept stores e expandir para o e-commerce. Sem uma marca sólida, as portas permanecem fechadas.",
+    pretensoes:["Criar identidade editorial e sofisticada que reflita o DNA autoral das peças","Desenvolver logo versátil para etiquetas, embalagens e ambiente digital","Definir paleta, tipografia e elementos gráficos com brand guidelines completo"],
+    attrs:[{n:"SÉRIO",p:85},{n:"DIVERTIDO",p:35},{n:"TRADICIONAL",p:25},{n:"MODERNO",p:80},{n:"EXCLUSIVO",p:88},{n:"POPULAR",p:30},{n:"MADURO",p:82}],
+    cores:[{c:"#1a1a14",n:"Preto profundo"},{c:"#f0ebe0",n:"Off-white"},{c:"#c8a84b",n:"Dourado sutil"}],
+    paleta:"Preto, off-white e dourado sutil — sofisticação sem frieza.",
+    obs:'"A moda passa. O estilo permanece."',
+    prazo:"10 semanas"
+  },
+  {
+    num:"03", empresa:"Piloto Digital", segmento:"Escola de Tecnologia",
+    potencial:"Landing page, Materiais de captação",
+    av:["R","C"],
+    historia:"<strong>Rafael</strong> e <strong>Camila</strong> são devs que cansaram de ver talentos desperdiçados por falta de oportunidade. Em 2021 criaram o <strong>Piloto Digital</strong>, bootcamp que forma programadores do zero em 6 meses com método prático. Hoje têm mais de 1.200 alunos formados — mas a identidade visual não transmite a seriedade que o produto merece.",
+    momento:"O bootcamp cresceu 3x em um ano, mas a marca parece amadora perto do conteúdo que entrega. Rafael e Camila precisam de uma identidade que inspire confiança em quem está investindo dinheiro e tempo de vida para mudar de carreira.",
+    pretensoes:["Criar identidade jovem, confiável e tecnológica que inspire confiança","Logo que funcione em certificados, camisetas e ambiente digital","Brand guidelines completo com sistema de cores e tipografia definidos"],
+    attrs:[{n:"SÉRIO",p:82},{n:"DIVERTIDO",p:55},{n:"TRADICIONAL",p:20},{n:"MODERNO",p:90},{n:"EXCLUSIVO",p:60},{n:"POPULAR",p:72},{n:"MADURO",p:65}],
+    cores:[{c:"#1440a0",n:"Azul elétrico"},{c:"#ffffff",n:"Branco"},{c:"#2c2c2c",n:"Cinza escuro"}],
+    paleta:"Azul elétrico, branco e cinza escuro — tech sem ser fria.",
+    obs:'"Qualquer pessoa pode aprender a programar. Qualquer uma."',
+    prazo:"9 semanas"
+  },
+  {
+    num:"04", empresa:"Calmaria", segmento:"Saúde Mental & Bem-estar",
+    potencial:"Copy, Landing page e Social media",
+    av:["R",""],
+    historia:"<strong>Dra. Renata</strong> atende pelo celular desde 2020 e construiu uma base fiel de pacientes que a recomendam pelo cuidado e pela escuta. A <strong>Calmaria</strong> nasceu da necessidade de dar um lar visual a esse acolhimento — um espaço online que transmita segurança antes mesmo da primeira sessão.",
+    momento:"A clínica funciona bem, mas a comunicação visual ainda é um conjunto de elementos desconexos. Pacientes chegam por indicação, mas uma identidade coesa ampliaria o alcance para quem busca ajuda e ainda não sabe por onde começar.",
+    pretensoes:["Identidade visual acolhedora e profissional que transmita segurança e cuidado","Logo que funcione em assinatura de e-mail, redes sociais e materiais de consulta","Brand guidelines que permita uso autônomo no dia a dia"],
+    attrs:[{n:"SÉRIO",p:80},{n:"DIVERTIDO",p:30},{n:"TRADICIONAL",p:40},{n:"MODERNO",p:68},{n:"EXCLUSIVO",p:55},{n:"POPULAR",p:65},{n:"MADURO",p:78}],
+    cores:[{c:"#9b8ec4",n:"Lilás"},{c:"#e8dfc8",n:"Bege"},{c:"#6b8f71",n:"Verde-salva"}],
+    paleta:"Lilás, bege e verde-salva — presença que acalma.",
+    obs:'"Cuidar de si não é luxo. É necessidade."',
+    prazo:"7 semanas"
+  },
+  {
+    num:"05", empresa:"Forja & Co.", segmento:"Decoração & Mobiliário",
+    potencial:"Catálogo digital, E-commerce",
+    av:["M",""],
+    historia:"<strong>Marcelo</strong> começou como marceneiro, virou designer de produto e hoje assina peças que habitam lofts, restaurantes e casas de design pelo país. A <strong>Forja & Co.</strong> existe há 7 anos sem nunca ter tido uma marca de verdade — as peças se vendem pelo mérito, mas Marcelo sabe que chegou a hora de dar identidade ao que cria.",
+    momento:"Com pedidos para o exterior e interesse de lojas multimarcas, Marcelo precisa de uma marca que comunique a robustez, o artesanato e a exclusividade das peças. Sem isso, o preço premium fica difícil de justificar visualmente.",
+    pretensoes:["Identidade robusta e artesanal que reflita a materialidade das peças","Logo que funcione em catálogo impresso, tag de produto e ambiente digital","Brand guidelines com sistema visual completo"],
+    attrs:[{n:"SÉRIO",p:88},{n:"DIVERTIDO",p:20},{n:"TRADICIONAL",p:55},{n:"MODERNO",p:72},{n:"EXCLUSIVO",p:90},{n:"POPULAR",p:25},{n:"MADURO",p:85}],
+    cores:[{c:"#5c3d1e",n:"Madeira"},{c:"#1a1a14",n:"Preto"},{c:"#b87333",n:"Cobre"}],
+    paleta:"Madeira, preto e cobre — peso e sofisticação.",
+    obs:'"Feito à mão. Feito para durar."',
+    prazo:"10 semanas"
+  },
+  {
+    num:"06", empresa:"Brotou", segmento:"Hortifruti & Orgânicos",
+    potencial:"Embalagens, WhatsApp Business",
+    av:["F",""],
+    historia:"A <strong>Família Souza</strong> planta orgânicos há duas gerações no interior do Paraná. O que antes ia só para feiras locais virou um negócio com entrega em domicílio e interesse de supermercados regionais. O nome <strong>Brotou</strong> surgiu natural — porque foi exatamente isso que aconteceu com o negócio.",
+    momento:"A família tem produto de qualidade comprovada, mas a apresentação ainda é a da feira. Para entrar no varejo e competir com marcas estruturadas, o Brotou precisa de uma identidade que transmita frescor, confiança e origem.",
+    pretensoes:["Identidade visual que comunique frescor, origem e confiança no produto","Logo que funcione em embalagem, etiqueta e ambiente digital","Brand guidelines para uso da família de forma autônoma"],
+    attrs:[{n:"SÉRIO",p:60},{n:"DIVERTIDO",p:55},{n:"TRADICIONAL",p:65},{n:"MODERNO",p:58},{n:"EXCLUSIVO",p:35},{n:"POPULAR",p:85},{n:"MADURO",p:55}],
+    cores:[{c:"#2d7d32",n:"Verde vibrante"},{c:"#8b5e3c",n:"Terroso"},{c:"#f9f6f0",n:"Branco"}],
+    paleta:"Verde vibrante, terroso e branco — direto da terra.",
+    obs:'"Da raiz à mesa, sem rodeios."',
+    prazo:"6 semanas"
+  },
+  {
+    num:"07", empresa:"Nômade Fit", segmento:"Fitness & Lifestyle",
+    potencial:"Conteúdo digital, App UI",
+    av:["T","G"],
+    historia:"<strong>Tati</strong> e <strong>Guga</strong> são personal trainers que somados acumulam visitas a mais de 200 países. Criaram o <strong>Nômade Fit</strong> para provar que dá pra manter a forma sem academia, sem equipamento e sem rotina fixa. O método viralizou no TikTok — agora precisam de marca à altura.",
+    momento:"Com 180 mil seguidores e uma comunidade ativa, Tati e Guga têm produto validado e audiência engajada. O próximo passo é transformar o perfil em marca — e a marca em negócio escalável.",
+    pretensoes:["Identidade enérgica e moderna que reflita liberdade e movimento","Logo versátil para conteúdo digital, roupas e app","Brand guidelines que guie toda a comunicação visual do negócio"],
+    attrs:[{n:"SÉRIO",p:50},{n:"DIVERTIDO",p:80},{n:"TRADICIONAL",p:15},{n:"MODERNO",p:92},{n:"EXCLUSIVO",p:45},{n:"POPULAR",p:88},{n:"MADURO",p:50}],
+    cores:[{c:"#e84e1b",n:"Laranja"},{c:"#1a1a14",n:"Preto"},{c:"#f5f0e8",n:"Branco"}],
+    paleta:"Laranja, preto e branco — energia sem perder elegância.",
+    obs:'"Seu único equipamento é o seu corpo."',
+    prazo:"8 semanas"
+  },
+  {
+    num:"08", empresa:"Advocacia Flor", segmento:"Jurídico",
+    potencial:"Site institucional, LinkedIn",
+    av:["A",""],
+    historia:"<strong>Dra. Amanda Flor</strong> é tributarista especializada em PMEs — empresas que precisam de uma advogada séria sem pagar o preço de um escritório grande. Atende com atenção que os grandes não dão e resultado que os pequenos não entregam. Agora quer que a marca comunique isso desde o primeiro clique.",
+    momento:"O escritório cresce por indicação, mas Amanda quer criar uma presença digital que a posicione como referência para o nicho de PMEs. A identidade atual não transmite a competência que ela de fato tem.",
+    pretensoes:["Identidade moderna e confiável que equilibre autoridade e acessibilidade","Logo que funcione em cartão, assinatura digital e materiais institucionais","Brand guidelines completo com sistema visual profissional"],
+    attrs:[{n:"SÉRIO",p:90},{n:"DIVERTIDO",p:20},{n:"TRADICIONAL",p:45},{n:"MODERNO",p:75},{n:"EXCLUSIVO",p:65},{n:"POPULAR",p:55},{n:"MADURO",p:88}],
+    cores:[{c:"#0d2b6b",n:"Azul-marinho"},{c:"#c8a84b",n:"Dourado"},{c:"#f5f0e8",n:"Creme"}],
+    paleta:"Azul-marinho, dourado e creme — autoridade com calor.",
+    obs:'"Direito para quem constrói algo de verdade."',
+    prazo:"7 semanas"
+  },
+  {
+    num:"09", empresa:"Faísca Labs", segmento:"Startups & Inovação",
+    potencial:"Pitch deck, Site institucional",
+    av:["F",""],
+    historia:"Quatro co-founders ex-Google e ex-99 que se juntaram para resolver um problema real de logística usando IA. A <strong>Faísca Labs</strong> tem tecnologia validada, investidores interessados e um produto que funciona. O que ainda falta é a marca que faça tudo isso parecer inevitável.",
+    momento:"Com a rodada seed fechada e o próximo round no horizonte, o time precisa de uma identidade que comunique disrupção com credibilidade. Investidores e parceiros precisam sentir, antes de ouvir o pitch, que ali está algo sério.",
+    pretensoes:["Identidade visual tech e disruptiva que transmita credibilidade e inovação","Logo que funcione em pitch deck, site e ambiente de startup","Brand guidelines que unifique a comunicação do time"],
+    attrs:[{n:"SÉRIO",p:85},{n:"DIVERTIDO",p:40},{n:"TRADICIONAL",p:10},{n:"MODERNO",p:95},{n:"EXCLUSIVO",p:80},{n:"POPULAR",p:35},{n:"MADURO",p:70}],
+    cores:[{c:"#5b21b6",n:"Roxo"},{c:"#ffffff",n:"Branco"},{c:"#1a1a14",n:"Preto"}],
+    paleta:"Roxo, branco e preto — tech que não pede licença.",
+    obs:'"A faísca que acende o futuro da logística."',
+    prazo:"9 semanas"
+  },
+  {
+    num:"10", empresa:"Café do Largo", segmento:"Gastronomia & Cafeteria",
+    potencial:"Cardápio, Embalagens personalizadas",
+    av:["J","T"],
+    historia:"<strong>Joana</strong> e <strong>Teo</strong> abriram o <strong>Café do Largo</strong> num imóvel histórico do bairro, com grãos especiais de torrefação própria e receitas que viraram patrimônio local. A fila na porta toda manhã prova que o produto é excepcional. A marca ainda não chegou lá.",
+    momento:"O café virou ponto de referência do bairro, mas a identidade visual ainda é improvisada. Com a chegada de redes de café especial na região, Joana e Teo precisam afirmar o posicionamento antes que a concorrência defina a narrativa.",
+    pretensoes:["Identidade aconchegante e autoral que transmita história e pertencimento","Logo que funcione em copo, embalagem, placa e ambiente digital","Brand guidelines que guie toda a comunicação da casa"],
+    attrs:[{n:"SÉRIO",p:55},{n:"DIVERTIDO",p:60},{n:"TRADICIONAL",p:70},{n:"MODERNO",p:58},{n:"EXCLUSIVO",p:60},{n:"POPULAR",p:80},{n:"MADURO",p:65}],
+    cores:[{c:"#4a2c17",n:"Marrom-café"},{c:"#e8dfc8",n:"Creme"},{c:"#4a7c3f",n:"Verde musgo"}],
+    paleta:"Marrom-café, creme e verde musgo — aconchego de verdade.",
+    obs:'"O lugar onde o tempo passa mais devagar."',
+    prazo:"7 semanas"
+  },
+  {
+    num:"11", empresa:"Periférica", segmento:"Cultura & Arte Urbana",
+    potencial:"Merch, Cartazes, Social media",
+    av:["P",""],
+    historia:"Seis artistas da periferia que se juntaram para provar que cultura não tem endereço certo. A <strong>Periférica</strong> produz shows, exposições e oficinas que levam arte para quem raramente é convidado a consumi-la. Hoje movimentam eventos com mais de 2 mil pessoas — sem marca, sem identidade, sem logo.",
+    momento:"O coletivo cresceu na força do conteúdo e da proposta. Agora quer formalizar a marca para acessar editais, patrocínios e parcerias que exigem identidade visual profissional — sem perder a autenticidade periférica que é o DNA de tudo.",
+    pretensoes:["Identidade visual forte, periférica e autêntica que represente o coletivo","Logo que funcione em cartaz, merch e redes sociais","Brand guidelines que preserve a identidade enquanto permite escalabilidade"],
+    attrs:[{n:"SÉRIO",p:55},{n:"DIVERTIDO",p:80},{n:"TRADICIONAL",p:20},{n:"MODERNO",p:85},{n:"EXCLUSIVO",p:50},{n:"POPULAR",p:90},{n:"MADURO",p:55}],
+    cores:[{c:"#1a1a14",n:"Preto"},{c:"#f5c800",n:"Amarelo"},{c:"#cc1a1a",n:"Vermelho"}],
+    paleta:"Preto, amarelo e vermelho — grito visual sem pedir desculpa.",
+    obs:'"Arte não é privilégio. Arte é direito."',
+    prazo:"8 semanas"
+  },
+  {
+    num:"12", empresa:"Hive Espaços", segmento:"Coworking & Imóveis",
+    potencial:"Site com tour virtual, Social B2B",
+    av:["F","L"],
+    historia:"<strong>Fernanda</strong> e <strong>Lucas</strong> são arquitetos que cansaram dos coworkings genéricos e resolveram criar o que não existia: espaços de trabalho com curadoria temática, onde o ambiente é tão estimulante quanto o trabalho que acontece dentro dele. Três unidades abertas, centenas de membros — e uma marca que ainda não reflete o conceito.",
+    momento:"A Hive tem produto diferenciado e taxa de ocupação de 94%. Mas a marca atual não comunica o posicionamento premium. Para atrair empresas, investidores e novas locações, precisam de uma identidade que diga, sem palavras, que ali é diferente.",
+    pretensoes:["Identidade sofisticada e colaborativa que comunique o diferencial do espaço","Logo que funcione em sinalização física, site e materiais B2B","Brand guidelines completo para uso em todas as unidades"],
+    attrs:[{n:"SÉRIO",p:78},{n:"DIVERTIDO",p:48},{n:"TRADICIONAL",p:25},{n:"MODERNO",p:88},{n:"EXCLUSIVO",p:80},{n:"POPULAR",p:45},{n:"MADURO",p:82}],
+    cores:[{c:"#d4a017",n:"Mostarda"},{c:"#888780",n:"Cinza"},{c:"#f9f6f0",n:"Branco"}],
+    paleta:"Mostarda, cinza e branco — colaboração com personalidade.",
+    obs:'"O ambiente certo transforma o trabalho."',
+    prazo:"10 semanas"
+  },
+  {
+    num:"13", empresa:"Peludos & Cia.", segmento:"Pet Shop & Cuidados",
+    potencial:"E-commerce, Kit franquia",
+    av:["C",""],
+    historia:"<strong>Carol</strong> é veterinária que abriu o pet shop que queria encontrar — com grooming cuidadoso, produtos naturais e atendimento que trata o animal como membro da família. Em 3 anos, virou referência no bairro. Agora tem planos de franquia e precisa de uma marca que escale junto.",
+    momento:"A loja física está cheia todo dia. Mas para transformar o negócio em franquia, Carol precisa de uma identidade visual profissional que sirva de base para o kit completo de franqueados — e que comunique premium sem afastar o público popular.",
+    pretensoes:["Identidade fofa e premium que equilibre carinho e profissionalismo","Logo que funcione em loja, embalagem, uniforme e ambiente digital","Brand guidelines que sirva de base para expansão em franquia"],
+    attrs:[{n:"SÉRIO",p:55},{n:"DIVERTIDO",p:78},{n:"TRADICIONAL",p:35},{n:"MODERNO",p:72},{n:"EXCLUSIVO",p:60},{n:"POPULAR",p:82},{n:"MADURO",p:58}],
+    cores:[{c:"#c4a0a0",n:"Rosa-velho"},{c:"#e8dfc8",n:"Bege"},{c:"#c8a84b",n:"Dourado"}],
+    paleta:"Rosa-velho, bege e dourado — afeto com elegância.",
+    obs:'"Porque eles merecem o melhor de você."',
+    prazo:"9 semanas"
+  },
+  {
+    num:"14", empresa:"Opus Sonoro", segmento:"Música & Entretenimento",
+    potencial:"Motion design, Press kit digital",
+    av:["M","L"],
+    historia:"<strong>DJ Marta</strong> e o produtor <strong>Leo</strong> fundaram a <strong>Opus Sonoro</strong> depois de perceber que os melhores artistas brasileiros independentes não tinham onde lançar com estrutura. A gravadora nasceu para mudar isso — com curadoria rigorosa e liberdade criativa total. Lançaram 12 artistas em 2 anos. A música é boa. A marca ainda não faz jus.",
+    momento:"Com shows sold out e artistas da casa ganhando espaço em playlists internacionais, a Opus precisa de uma identidade que comunique a seriedade e a ousadia do projeto — tanto para novos artistas quanto para veículos e parceiros.",
+    pretensoes:["Identidade ousada e musical que reflita a curadoria e a liberdade da gravadora","Logo que funcione em vinil, digital, merch e press materials","Brand guidelines que sirva como base para toda a comunicação"],
+    attrs:[{n:"SÉRIO",p:72},{n:"DIVERTIDO",p:68},{n:"TRADICIONAL",p:18},{n:"MODERNO",p:90},{n:"EXCLUSIVO",p:85},{n:"POPULAR",p:55},{n:"MADURO",p:70}],
+    cores:[{c:"#1a1a14",n:"Preto"},{c:"#7c3aed",n:"Violeta"},{c:"#c0c0c0",n:"Prata"}],
+    paleta:"Preto, violeta e prata — som que se vê.",
+    obs:'"Música que fica. Arte que transforma."',
+    prazo:"8 semanas"
+  },
+  {
+    num:"15", empresa:"SolAr Energia", segmento:"Energia Solar & Sustentabilidade",
+    potencial:"Materiais comerciais, Proposta visual",
+    av:["P","C"],
+    historia:"<strong>Eng. Paulo</strong> e sua mãe <strong>Dona Célia</strong> fundaram a <strong>SolAr</strong> com um caminhão e dois técnicos. Hoje têm 40 funcionários, operam em 3 estados e cresceram 300% em dois anos. A empresa que Paulo construiu é grande. A marca que representa esse crescimento ainda é pequena.",
+    momento:"Com a demanda por energia solar explodindo, a SolAr precisa se diferenciar num mercado cada vez mais competitivo. Uma identidade visual profissional é o primeiro passo para fechar contratos maiores e atrair parceiros estratégicos.",
+    pretensoes:["Identidade clean e confiável que transmita tecnologia e sustentabilidade","Logo que funcione em uniforme, veículo, placa e materiais de venda","Brand guidelines completo para uso em todas as frentes do negócio"],
+    attrs:[{n:"SÉRIO",p:85},{n:"DIVERTIDO",p:30},{n:"TRADICIONAL",p:30},{n:"MODERNO",p:82},{n:"EXCLUSIVO",p:55},{n:"POPULAR",p:70},{n:"MADURO",p:78}],
+    cores:[{c:"#f5c800",n:"Amarelo-solar"},{c:"#1440a0",n:"Azul"},{c:"#ffffff",n:"Branco"}],
+    paleta:"Amarelo-solar, azul e branco — energia que inspira.",
+    obs:'"O sol nasce de graça. Aproveitá-lo é escolha."',
+    prazo:"8 semanas"
+  },
+  {
+    num:"16", empresa:"Mimos da Vó", segmento:"Confeitaria & Bolos Artesanais",
+    potencial:"Embalagens, Templates digitais",
+    av:["R",""],
+    historia:"<strong>Dona Rita</strong> faz bolos há 30 anos — começou para a família, virou para os vizinhos, hoje vende pelo WhatsApp com lista de espera de 3 semanas. As receitas são da avó, o carinho é da casa, e a qualidade ninguém questiona. O que falta é uma marca que entregue isso antes mesmo de abrir a caixa.",
+    momento:"Dona Rita quer formalizar o negócio, aceitar encomendas online e ampliar o alcance além do bairro. Para isso, precisa de uma identidade visual que transmita afeto, qualidade artesanal e credibilidade — sem perder a alma caseira que é a essência da marca.",
+    pretensoes:["Identidade afetiva e apetitosa que comunique carinho e qualidade artesanal","Logo que funcione em caixa, etiqueta, saco e redes sociais","Brand guidelines simples e fácil de usar de forma autônoma"],
+    attrs:[{n:"SÉRIO",p:45},{n:"DIVERTIDO",p:70},{n:"TRADICIONAL",p:75},{n:"MODERNO",p:52},{n:"EXCLUSIVO",p:48},{n:"POPULAR",p:88},{n:"MADURO",p:60}],
+    cores:[{c:"#e8a0a0",n:"Rosa"},{c:"#e8dfc8",n:"Bege"},{c:"#5c3d1e",n:"Chocolate"}],
+    paleta:"Rosa, bege e chocolate — doçura com memória afetiva.",
+    obs:'"Feito com amor. Do jeito que a vó fazia."',
+    prazo:"6 semanas"
+  },
+  {
+    num:"17", empresa:"Codexa", segmento:"Desenvolvimento de Software",
+    potencial:"Site com cases, Materiais de proposta",
+    av:["B",""],
+    historia:"<strong>Bruno</strong> montou a <strong>Codexa</strong> com 3 devs num apartamento. Hoje são 8 profissionais que desenvolvem sistemas sob medida para clientes como construtoras, clínicas e indústrias. O produto é robusto. As entregas são pontuais. A marca ainda parece de startup de garagem.",
+    momento:"Com contratos cada vez maiores e empresas maiores na carteira, Bruno percebeu que a identidade visual amadora prejudica a percepção de valor. Clientes pagam bem, mas poderiam pagar mais se a Codexa parecesse maior do que parece.",
+    pretensoes:["Identidade tech e confiável que comunique solidez e capacidade técnica","Logo que funcione em proposta comercial, site e apresentação","Brand guidelines que unifique toda a comunicação da empresa"],
+    attrs:[{n:"SÉRIO",p:88},{n:"DIVERTIDO",p:28},{n:"TRADICIONAL",p:30},{n:"MODERNO",p:85},{n:"EXCLUSIVO",p:70},{n:"POPULAR",p:45},{n:"MADURO",p:82}],
+    cores:[{c:"#0d2b6b",n:"Azul-marinho"},{c:"#00b4d8",n:"Ciano"},{c:"#888780",n:"Cinza"}],
+    paleta:"Azul-marinho, ciano e cinza — código que inspira confiança.",
+    obs:'"Sistemas que trabalham enquanto você dorme."',
+    prazo:"9 semanas"
+  },
+  {
+    num:"18", empresa:"Tribo Criativa", segmento:"Educação Infantil",
+    potencial:"Material didático, Site e App UI",
+    av:["M",""],
+    historia:"<strong>Prof. Marina</strong> é pedagoga, mãe e inventora do método que mistura artes, tecnologia e brincadeira para desenvolver crianças de 3 a 12 anos. A <strong>Tribo Criativa</strong> existe há 4 anos e tem fila de espera. Os pais adoram. As crianças amam. A identidade visual não faz jus à magia que acontece dentro da escola.",
+    momento:"Com interesse de franqueados e parceiros, Marina precisa de uma marca que comunique a proposta inovadora sem assustar pais mais tradicionais — fofa o suficiente para crianças, séria o suficiente para os responsáveis.",
+    pretensoes:["Identidade lúdica e segura que encante crianças e convença pais","Logo versátil para material físico, digital e sinalização","Brand guidelines que guie a comunicação em diferentes contextos"],
+    attrs:[{n:"SÉRIO",p:52},{n:"DIVERTIDO",p:85},{n:"TRADICIONAL",p:38},{n:"MODERNO",p:75},{n:"EXCLUSIVO",p:55},{n:"POPULAR",p:80},{n:"MADURO",p:55}],
+    cores:[{c:"#e84e1b",n:"Vermelho"},{c:"#f5c800",n:"Amarelo"},{c:"#1440a0",n:"Azul"}],
+    paleta:"Primárias vibrantes — alegria sem caos.",
+    obs:'"Aprender deveria ser sempre assim: com alegria."',
+    prazo:"10 semanas"
+  },
+  {
+    num:"19", empresa:"Vínculo RH", segmento:"Recursos Humanos & RH Tech",
+    potencial:"UI da plataforma SaaS, Apresentações",
+    av:["C","R"],
+    historia:"<strong>Clara</strong> e <strong>Rodrigo</strong> são especialistas em people que perceberam que as ferramentas de RH existentes eram feitas por quem nunca trabalhou com gente de verdade. Criaram o <strong>Vínculo</strong> — plataforma de engajamento de equipes que faz o que as outras prometem mas não entregam. Produto validado com 40 empresas clientes. Marca no zero.",
+    momento:"Com rodada de investimento no horizonte e demanda crescente, Clara e Rodrigo precisam de uma identidade visual que comunique o equilíbrio entre o humano e o tecnológico — que é exatamente o que o produto faz, mas a marca ainda não diz.",
+    pretensoes:["Identidade humana e tech que equilibre calor e credibilidade","Logo que funcione em plataforma digital, apresentação e materiais de venda","Brand guidelines completo para uso consistente em todas as frentes"],
+    attrs:[{n:"SÉRIO",p:80},{n:"DIVERTIDO",p:52},{n:"TRADICIONAL",p:22},{n:"MODERNO",p:88},{n:"EXCLUSIVO",p:65},{n:"POPULAR",p:68},{n:"MADURO",p:75}],
+    cores:[{c:"#e84e1b",n:"Laranja"},{c:"#888780",n:"Cinza"},{c:"#f9f6f0",n:"Branco"}],
+    paleta:"Laranja, cinza e branco — calor com precisão.",
+    obs:'"Pessoas felizes constroem empresas melhores."',
+    prazo:"9 semanas"
+  },
+  {
+    num:"20", empresa:"Botanika", segmento:"Cosméticos Naturais",
+    potencial:"Embalagens premium, E-commerce",
+    av:["A",""],
+    historia:"<strong>Andressa</strong> é farmacêutica que passou anos formulando produtos para outras marcas antes de decidir criar a sua. A <strong>Botanika</strong> nasce da flora brasileira — ingredientes que a ciência valida e que a natureza já entregou. Linha vegana, embalagem mínima, resultado máximo. O produto é extraordinário. A marca ainda não existe.",
+    momento:"Com produção iniciada e interesse de dois e-commerces de nicho, Andressa precisa de uma identidade visual que comunique o posicionamento premium e natural — e que justifique o preço acima da média que o produto merece.",
+    pretensoes:["Identidade natural e sofisticada que comunique ciência e natureza em equilíbrio","Logo que funcione em embalagem, e-commerce e redes sociais","Brand guidelines completo com sistema visual premium"],
+    attrs:[{n:"SÉRIO",p:75},{n:"DIVERTIDO",p:38},{n:"TRADICIONAL",p:30},{n:"MODERNO",p:85},{n:"EXCLUSIVO",p:88},{n:"POPULAR",p:42},{n:"MADURO",p:80}],
+    cores:[{c:"#4a7c3f",n:"Verde botânico"},{c:"#f5f0e8",n:"Bege-claro"},{c:"#c8a84b",n:"Dourado"}],
+    paleta:"Verde, bege-claro e dourado botânico — natureza de alto padrão.",
+    obs:'"A natureza já tem a fórmula. A gente só soube ouvi-la."',
+    prazo:"10 semanas"
+  },
+  {
+    num:"21", empresa:"Passaporte", segmento:"Turismo & Viagens",
+    potencial:"Blog, Itinerários PDF, Social media",
+    av:["M","F"],
+    historia:"<strong>Mi</strong> e <strong>Fê</strong> eram executivas de grandes empresas que um dia olharam uma para a outra e decidiram que havia um jeito melhor de viver — e de trabalhar. Fundaram o <strong>Passaporte</strong> para criar roteiros de viagem exclusivos para mulheres que querem explorar o mundo com segurança, profundidade e liberdade.",
+    momento:"Com 50 roteiros vendidos no primeiro ano e lista de espera para os grupos, Mi e Fê precisam de uma identidade que eleve a percepção de valor da experiência que entregam — e que fale diretamente com a mulher que elas querem alcançar.",
+    pretensoes:["Identidade aventureira e feminina que transmita liberdade e segurança","Logo que funcione em materiais de viagem, digital e redes sociais","Brand guidelines que guie toda a comunicação da agência"],
+    attrs:[{n:"SÉRIO",p:62},{n:"DIVERTIDO",p:72},{n:"TRADICIONAL",p:28},{n:"MODERNO",p:80},{n:"EXCLUSIVO",p:75},{n:"POPULAR",p:65},{n:"MADURO",p:68}],
+    cores:[{c:"#c4632a",n:"Terracota"},{c:"#1440a0",n:"Azul-oceano"},{c:"#e8dfc8",n:"Areia"}],
+    paleta:"Terracota, azul-oceano e areia — o mundo em três cores.",
+    obs:'"Viajar é o único gasto que te deixa mais rica."',
+    prazo:"8 semanas"
+  }
+];
+
+function renderAttrs(attrs, id) {
+  const c = document.getElementById(id);
+  if (!c) return;
+  attrs.forEach(a => {
+    const row = document.createElement("div");
+    row.style.cssText = "margin-bottom:16px;";
+    row.innerHTML = `
+      <div style="text-align:center;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7a7253;margin-bottom:7px;">${a.n}</div>
+      <div style="position:relative;height:2px;background:#d4c9a8;border-radius:2px;margin:0 60px;">
+        <div style="position:absolute;width:13px;height:13px;background:#4a7c3f;border-radius:50%;top:50%;left:${a.p}%;transform:translate(-50%,-50%);border:2.5px solid #F5F0E8;box-shadow:0 0 0 1.5px #4a7c3f;"></div>
+      </div>`;
+    c.appendChild(row);
+  });
+}
+
+function buildBriefing(d) {
+  const div = document.createElement("div");
+  div.className = "briefing";
+  div.id = `b${d.num}`;
+  const attrid = `attrs-${d.num}`;
+  div.innerHTML = `
+    <div class="three-cols">
+      <div class="tcol"><div class="tcol-label">A empresa é:</div><div class="tcol-val">${d.empresa}</div></div>
+      <div class="tcol"><div class="tcol-label">O serviço é:</div><div class="tcol-val">Identidade Visual</div></div>
+      <div class="tcol"><div class="tcol-label">Tem potencial de:</div><div class="tcol-val">${d.potencial}</div></div>
+    </div>
+    <div class="donos-wrap">
+      <div class="sec-title">Sobre os donos:</div>
+      <div class="donos-inner">
+        <div style="display:flex;flex-shrink:0;">
+          <div class="av av1">${d.av[0]}</div>
+          ${d.av[1] ? `<div class="av av2">${d.av[1]}</div>` : ''}
+        </div>
+        <div class="donos-text">${d.historia}</div>
+      </div>
+    </div>
+    <div class="projeto-wrap">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:16px;">
+        <div class="sec-title" style="background:#c8a84b;color:#1a1a14;">Sobre o projeto:</div>
+      </div>
+      <div class="projeto-bg">
+        <div class="momento-badge">Momento atual</div>
+        <p class="projeto-text">${d.momento}</p>
+        <div class="momento-badge" style="margin-top:8px;">Pretensões</div>
+        <ul class="pre-list">${d.pretensoes.map(p=>`<li>${p}</li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="attrs-wrap">
+      <div style="text-align:center;margin-bottom:8px;">
+        <div class="sec-title" style="display:inline-flex;">Atributos do projeto:</div>
+      </div>
+      <div class="poles-row"><span class="pole">Negativo</span><span class="pole">Positivo</span></div>
+      <div id="${attrid}"></div>
+    </div>
+    <div class="bottom-grid">
+      <div class="bg-col">
+        <div class="bg-label">Entregáveis:</div>
+        <div class="bg-item">Identidade Visual completa<br>(Logo, paleta, tipografia,<br>elementos gráficos<br>e brand guidelines)</div>
+      </div>
+      <div class="bg-col">
+        <div class="bg-label">Formatos:</div>
+        <div class="bg-item">PDF<br>JPG<br>PNG<br>SVG<br>AI / Figma</div>
+      </div>
+      <div class="bg-col">
+        <div class="bg-label">Prazo de entrega:</div>
+        <div class="bg-item">${d.prazo} a partir de hoje.<br><br>Enviar por e-mail para<br><span style="color:#4a7c3f;">contato@portithomas.com.br</span></div>
+      </div>
+    </div>
+    <div class="pal-row">
+      <div class="pal-col">
+        <div class="bg-label">Referência:</div>
+        <div style="font-size:13px;color:#4a7c3f;text-decoration:underline;line-height:1.8;cursor:pointer;">Clique aqui e veja.<br>Fique à vontade para<br>achar outras nesse estilo</div>
+      </div>
+      <div class="pal-col">
+        <div class="bg-label">Paleta de cores:</div>
+        <div style="font-size:13px;color:#1a1a14;margin-bottom:10px;">"${d.paleta}"</div>
+        <div class="cores-list">${d.cores.map(c=>`<div class="core-chip"><div class="core-swatch" style="background:${c.c};"></div>${c.n}</div>`).join('')}</div>
+      </div>
+      <div class="pal-col">
+        <div class="bg-label">Observações:</div>
+        <div class="obs-text">${d.obs}</div>
+      </div>
+    </div>
+    <div class="cta-wrap">
+      <div class="cta-box">E aí, está pronta para criar um projeto fodA?</div>
+    </div>
+  `;
+  return { div, attrid };
+}
+
+const nav = document.getElementById("nav");
+const container = document.getElementById("briefings-container");
+
+data.forEach((d, i) => {
+  const btn = document.createElement("button");
+  btn.className = "nav-btn" + (i === 0 ? " active" : "");
+  btn.textContent = `${d.num} · ${d.empresa}`;
+  btn.onclick = () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".briefing").forEach(b => b.classList.remove("active"));
+    const target = document.getElementById(`b${d.num}`);
+    target.classList.add("active");
+    if (!target.dataset.rendered) {
+      renderAttrs(d.attrs, `attrs-${d.num}`);
+      target.dataset.rendered = "1";
+    }
+    target.scrollIntoView({ behavior:"smooth", block:"start" });
+  };
+  nav.appendChild(btn);
+
+  const { div, attrid } = buildBriefing(d);
+  if (i === 0) div.classList.add("active");
+  container.appendChild(div);
+});
+
+renderAttrs(data[0].attrs, `attrs-${data[0].num}`);
+document.getElementById(`b${data[0].num}`).dataset.rendered = "1";
+</script>
